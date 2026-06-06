@@ -1,0 +1,39 @@
+extend layout.pug
+block metadata    
+block content
+    h1 hola crear
+        .container.mt-4
+            h2 Crear publicación
+
+            if usuario      
+                .col-md-2 
+                    .list-group 
+                        a.list-group-item(href="/buscar") Buscar 
+                        a.list-group-item(href="/perfil") Mi perfil
+                        a.list-group-item(href="/chat") Chat
+                        a.list-group-item(href="/publicar") Publicar
+                        a.list-group-item(href="/seguidos") Mis seguidos
+                        a.list-group-item(href="/notificaciones") Notificaciones
+                        a.list-group-item(href="/favoritos") Favoritos
+                .col-md-8.text-center
+
+                        
+                    form(method="POST" enctype="multipart/form-data" action="/publicaciones")
+                        .mb-3 
+                            label.form-label Titulo
+                            input.form-control(type="text" name="titulo")
+                        .mb-3 
+                            label.form-label Imagen
+                            input.form-control(type="file" name="imagen")
+                        .mb-3 
+                            label.form-label Descripcion
+                            textarea.form-control(name="descripcion")
+                        .mb-3 
+                            label.form-label Etiquetas 
+                            input.form-control(type="text" name="etiquetas" placeholder="separadas por comas")
+                        .mb-3 
+                            label.form-label Licencia 
+                            select.form.select(name="licencia")
+                                option(value="libre") Sin copyright
+                                option(value="copyright") Con copyright
+                        button.btn.btn-success Publicar

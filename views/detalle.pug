@@ -1,0 +1,41 @@
+extend layout.pug 
+block metadata
+    title Detalle de publicación
+block content
+    h1 Detalle de publicación
+        .container-fluid.mt-4
+                .row
+                        //if usuario
+                        .col-md-2 
+                            .list-group 
+                                a.list-group-item(href="/buscar") Buscar 
+                                a.list-group-item(href="/perfil") Mi perfil
+                                a.list-group-item(href="/chat") Chat
+                                a.list-group-item(href="/publicar") Publicar
+                                a.list-group-item(href="/seguidos") Mis seguidos
+                                a.list-group-item(href="/notificaciones") Notificaciones
+                                a.list-group-item(href="/favoritos") Favoritos
+                        .col-md-8.text-center
+                            h5 publicacion
+                            //h5 @#{publicacion.usuario}
+                            //if usuario && usuario.id != publicacion.usuarioId 
+                                button.btn.btn-primary.me-3 Seguir
+                            img.img-fluid(src="publicacion.imagen")
+                            h4 publicacion pomedio
+                                //h4.mt-3 #{publicacion.promedio}
+                                //if usuario
+                                .mb-4 
+                                    button.btn.btn-outline-warning Me gusta
+                                    button.btn.btn-outline-danger.me-2 DENUNCIAR
+                                    button.btn.btn-outline-success.me-2 Me interesa
+                                h5.mt-4 Comentarios
+                                    //each los comentarios
+                                    .card.mb-2 
+                                        .card-body 
+                                            p comentario
+                                            //strong #{comentario.usuario}
+                                            //p = comentario.texto
+                                    //if usuario
+                                    form(method="POST" action=`comentarios`)       
+                                        textarea.form-control(name="comentario")
+                                        button.btn.btn-primary.mt-2(type="submit") Comentar
